@@ -12,6 +12,22 @@ struct AIPlannerSheet: View {
     @State private var errorMessage: String?
     @State private var planResult: AIPlanResult?
 
+    private let isStaticPreview: Bool
+
+    init(
+        store: TaskStore,
+        previewModel: String? = nil,
+        previewPrompt: String = "",
+        previewPlan: AIPlanResult? = nil
+    ) {
+        self.store = store
+        self.isStaticPreview = previewModel != nil
+        _promptText = State(initialValue: previewPrompt)
+        _availableModels = State(initialValue: previewModel.map { [$0] } ?? [])
+        _selectedModel = State(initialValue: previewModel ?? "")
+        _planResult = State(initialValue: previewPlan)
+    }
+
     private let examplePrompts = [
         "Bu dönem İşletim Sistemleri, Veri Yapıları ve Bilgisayar Ağları alıyorum. Yarın OS Lab teslimim var, Cuma Veri Yapıları quizine çalışmalıyım.",
         "Hafta sonu Full-Stack projemdeki authentication bugını çözüp unit testleri yazmam gerekiyor."
@@ -51,7 +67,9 @@ struct AIPlannerSheet: View {
         .frame(width: 580, height: 690)
         .preferredColorScheme(.dark)
         .task {
-            await loadModels()
+            if !isStaticPreview {
+                await loadModels()
+            }
         }
     }
 
