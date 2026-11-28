@@ -2,6 +2,20 @@
 
 A native **SwiftUI** task management and study planner app for macOS, designed with a **dark developer aesthetic** and tailored for **Computer Engineering** students. Includes **local AI planning via Ollama** and **opt-in macOS native notifications**.
 
+<p align="center">
+  <img src="docs/preview.gif" alt="TaskFlow macOS App Preview" width="820" />
+</p>
+
+## Screenshots
+
+| Home Dashboard | Courses & Projects |
+| :---: | :---: |
+| <img src="docs/home.png" alt="Home Dashboard" width="420" /> | <img src="docs/projects.png" alt="Courses & Projects" width="420" /> |
+
+| Task Schedule | Ollama AI Planner |
+| :---: | :---: |
+| <img src="docs/calendar.png" alt="Task Schedule" width="420" /> | <img src="docs/ai-planner.png" alt="Ollama AI Planner" width="420" /> |
+
 ---
 
 ## Features
